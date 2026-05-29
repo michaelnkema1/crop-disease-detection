@@ -1,0 +1,39 @@
+# ── Virtual environment ───────────────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+
+# ── Dataset (large — provide separately or via DVC/cloud storage) ─────────────
+dataset/
+
+# ── Temporary files ───────────────────────────────────────────────────────────
+.tmp/
+*.tmp
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+.pytest_cache/
+
+# ── Training artifacts ────────────────────────────────────────────────────────
+# Keep outputs/plots/ (charts, reports) but exclude heavy checkpoints
+outputs/checkpoints/last_model.pth
+training.log
+
+# Uncomment the line below if you also want to exclude model weights from git
+# outputs/checkpoints/
+
+# ── OS / editor noise ─────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# ── Jupyter notebooks checkpoints ─────────────────────────────────────────────
+.ipynb_checkpoints/
+
+# ── Torch inductor / JIT cache ────────────────────────────────────────────────
+/tmp/torchinductor_*/

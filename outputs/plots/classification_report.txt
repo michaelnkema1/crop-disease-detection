@@ -1,0 +1,37 @@
+Overall Test Accuracy: 99.56%
+
+                                     precision    recall  f1-score   support
+
+                 Apple — Apple Scab      1.000     1.000     1.000        51
+                  Apple — Black Rot      1.000     1.000     1.000        50
+           Apple — Cedar Apple Rust      1.000     1.000     1.000        44
+                    Apple — Healthy      1.000     1.000     1.000        51
+       Bell Pepper — Bacterial Spot      1.000     1.000     1.000        48
+              Bell Pepper — Healthy      1.000     1.000     1.000        50
+                   Cherry — Healthy      1.000     1.000     1.000        46
+            Cherry — Powdery Mildew      1.000     1.000     1.000        43
+Corn (Maize) — Cercospora Leaf Spot      1.000     0.927     0.962        41
+         Corn (Maize) — Common Rust      0.980     1.000     0.990        48
+             Corn (Maize) — Healthy      1.000     1.000     1.000        47
+Corn (Maize) — Northern Leaf Blight      0.940     0.979     0.959        48
+                  Grape — Black Rot      1.000     1.000     1.000        48
+       Grape — Esca (Black Measles)      1.000     1.000     1.000        48
+                    Grape — Healthy      1.000     1.000     1.000        43
+                Grape — Leaf Blight      1.000     1.000     1.000        43
+             Peach — Bacterial Spot      1.000     1.000     1.000        46
+                    Peach — Healthy      1.000     1.000     1.000        44
+              Potato — Early Blight      1.000     1.000     1.000        49
+                   Potato — Healthy      1.000     1.000     1.000        46
+               Potato — Late Blight      1.000     1.000     1.000        49
+               Strawberry — Healthy      1.000     1.000     1.000        46
+           Strawberry — Leaf Scorch      1.000     1.000     1.000        45
+            Tomato — Bacterial Spot      0.956     1.000     0.977        43
+              Tomato — Early Blight      1.000     1.000     1.000        48
+                   Tomato — Healthy      1.000     1.000     1.000        49
+               Tomato — Late Blight      1.000     1.000     1.000        47
+        Tomato — Septoria Leaf Spot      1.000     1.000     1.000        44
+    Tomato — Yellow Leaf Curl Virus      1.000     0.959     0.979        49
+
+                           accuracy                          0.996      1354
+                          macro avg      0.996     0.995     0.995      1354
+                       weighted avg      0.996     0.996     0.996      1354
