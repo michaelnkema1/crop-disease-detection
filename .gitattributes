@@ -1,0 +1,7 @@
+# Git LFS — track large model weight files
+# HuggingFace Hub uses Git LFS for files > 10 MB.
+# The best_model.pth is ~19 MB so it must be tracked via LFS.
+outputs/checkpoints/*.pth filter=lfs diff=lfs merge=lfs -text
+*.pth filter=lfs diff=lfs merge=lfs -text
+*.pt filter=lfs diff=lfs merge=lfs -text
+*.bin filter=lfs diff=lfs merge=lfs -text

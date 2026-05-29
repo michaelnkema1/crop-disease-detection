@@ -1,3 +1,20 @@
+---
+title: CropScan AI
+emoji: 🌿
+colorFrom: green
+colorTo: emerald
+sdk: docker
+app_port: 7860
+short_description: Detect 29 crop diseases from leaf photos using EfficientNet-B0 (99.56% accuracy)
+tags:
+  - agriculture
+  - computer-vision
+  - image-classification
+  - pytorch
+  - efficientnet
+pinned: false
+---
+
 # Crop Disease Detection 🌿
 
 A CNN-based image classifier that detects **29 crop diseases** across 9 plant types using transfer learning with **EfficientNet-B0**.

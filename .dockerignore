@@ -1,0 +1,40 @@
+# ── What to EXCLUDE from the Docker build context ────────────────────────────
+# (Docker sends files matching these patterns to the daemon — excluding large
+#  or unnecessary files speeds up the build significantly)
+
+# Dataset — never ship training data into the image
+dataset/
+
+# Python virtual environment — deps are installed via pip inside the image
+.venv/
+venv/
+
+# Heavy or redundant model checkpoints — only best_model.pth is needed
+outputs/checkpoints/last_model.pth
+outputs/plots/
+
+# Training artifacts
+training.log
+*.pth.bak
+
+# Python bytecode / caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Version control
+.git/
+.gitignore
+.gitattributes
+
+# Editor / OS noise
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# The Dockerfile itself doesn't need to be in the context
+# (Docker reads it separately via -f; leaving it out avoids cache busting)
+# Dockerfile
