@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CropScan AI — Crop Disease Detection</title>
+  <meta name="description" content="AI-powered crop disease detection. Upload a leaf photo or use your camera for instant disease diagnosis powered by EfficientNet deep learning." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────────────────────────── -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">🌿</div>
+        <div class="logo-text">
+          <span class="logo-name">CropScan</span>
+          <span class="logo-badge">AI</span>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="stat-chip">29 diseases</span>
+        <span class="stat-chip">99.56% accuracy</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Hero ───────────────────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h1 class="hero-title">
+        Detect Crop Diseases<br />
+        <span class="hero-accent">Instantly with AI</span>
+      </h1>
+      <p class="hero-sub">
+        Upload a leaf photo, drag &amp; drop, or use your camera for
+        real-time disease diagnosis across 9 crops and 29 conditions.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Main app ───────────────────────────────────────────────────────── -->
+  <main class="app-container">
+
+    <!-- Input panel -->
+    <div class="panel input-panel">
+
+      <!-- Tabs -->
+      <div class="tab-bar" role="tablist">
+        <button class="tab active" id="tab-upload"   data-tab="upload"   role="tab" aria-selected="true">
+          <span class="tab-icon">📁</span> Upload
+        </button>
+        <button class="tab" id="tab-drag" data-tab="drag" role="tab" aria-selected="false">
+          <span class="tab-icon">🖱️</span> Drag &amp; Drop
+        </button>
+        <button class="tab" id="tab-camera" data-tab="camera" role="tab" aria-selected="false">
+          <span class="tab-icon">📷</span> Camera
+        </button>
+      </div>
+
+      <!-- ── Upload tab ── -->
+      <div class="tab-content active" id="pane-upload">
+        <div class="upload-zone" id="upload-zone" tabindex="0" role="button" aria-label="Click to upload an image">
+          <div class="upload-icon">📤</div>
+          <p class="upload-title">Click to select a leaf image</p>
+          <p class="upload-hint">JPG, PNG or WEBP · up to 10 MB</p>
+          <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp" hidden />
+        </div>
+      </div>
+
+      <!-- ── Drag & Drop tab ── -->
+      <div class="tab-content" id="pane-drag">
+        <div class="drop-zone" id="drop-zone" tabindex="0" role="button" aria-label="Drag and drop a leaf image here">
+          <div class="drop-icon">🍃</div>
+          <p class="upload-title">Drop your leaf image here</p>
+          <p class="upload-hint">Drag any JPG, PNG or WEBP file onto this area</p>
+          <div class="drop-glow"></div>
+        </div>
+      </div>
+
+      <!-- ── Camera tab ── -->
+      <div class="tab-content" id="pane-camera">
+        <div class="camera-wrap">
+          <video id="camera-feed" autoplay playsinline muted></video>
+          <canvas id="camera-canvas" hidden></canvas>
+          <div class="camera-overlay">
+            <div class="camera-frame"></div>
+          </div>
+          <div class="camera-controls">
+            <button class="btn btn-camera" id="btn-start-camera">
+              <span>🎥</span> Start Camera
+            </button>
+            <button class="btn btn-capture" id="btn-capture" disabled>
+              <span class="capture-ring"></span>
+            </button>
+            <button class="btn btn-stop" id="btn-stop-camera" disabled>
+              <span>⏹</span> Stop
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Preview ── -->
+      <div class="preview-wrap" id="preview-wrap" hidden>
+        <div class="preview-header">
+          <span class="preview-label">Selected Image</span>
+          <button class="btn-clear" id="btn-clear" aria-label="Clear image">✕ Clear</button>
+        </div>
+        <div class="preview-img-wrap">
+          <img id="preview-img" alt="Selected leaf image" />
+        </div>
+        <button class="btn btn-analyze" id="btn-analyze">
+          <span class="btn-icon">🔬</span>
+          Analyse Disease
+        </button>
+      </div>
+
+    </div><!-- /input-panel -->
+
+    <!-- Results panel -->
+    <div class="panel results-panel" id="results-panel">
+
+      <!-- Idle state -->
+      <div class="results-idle" id="results-idle">
+        <div class="idle-illustration">
+          <div class="idle-leaves">🌱</div>
+        </div>
+        <p class="idle-title">Ready to scan</p>
+        <p class="idle-sub">Select or capture a leaf image to get a disease diagnosis</p>
+      </div>
+
+      <!-- Loading state -->
+      <div class="results-loading" id="results-loading" hidden>
+        <div class="loader-ring">
+          <div class="loader-leaf">🌿</div>
+        </div>
+        <p class="loading-text">Analysing leaf…</p>
+      </div>
+
+      <!-- Results state -->
+      <div class="results-content" id="results-content" hidden>
+
+        <!-- Top prediction -->
+        <div class="top-result" id="top-result">
+          <div class="top-badge" id="top-badge"></div>
+          <div class="top-info">
+            <div class="top-crop" id="top-crop"></div>
+            <div class="top-disease" id="top-disease"></div>
+          </div>
+          <div class="top-confidence">
+            <span id="top-confidence-val"></span>
+            <span class="conf-label">confidence</span>
+          </div>
+        </div>
+
+        <!-- Confidence bar for top -->
+        <div class="conf-bar-wrap">
+          <div class="conf-bar-track">
+            <div class="conf-bar-fill" id="top-bar-fill"></div>
+          </div>
+        </div>
+
+        <!-- Other predictions -->
+        <div class="other-predictions">
+          <p class="section-label">Other possibilities</p>
+          <div id="other-list"></div>
+        </div>
+
+        <!-- Info card -->
+        <div class="info-card" id="info-card">
+          <div class="info-icon" id="info-icon"></div>
+          <div class="info-text" id="info-text"></div>
+        </div>
+
+        <!-- Scan again -->
+        <button class="btn btn-scan-again" id="btn-scan-again">
+          🔄 Scan Another Leaf
+        </button>
+
+      </div><!-- /results-content -->
+
+    </div><!-- /results-panel -->
+
+  </main>
+
+  <!-- ── Footer ─────────────────────────────────────────────────────────── -->
+  <footer class="footer">
+    <p>CropScan AI · EfficientNet-B0 · 99.56% accuracy · 9 crops · 29 diseases</p>
+  </footer>
+
+  <!-- ── Toast ─────────────────────────────────────────────────────────── -->
+  <div class="toast" id="toast" role="alert" aria-live="polite"></div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
